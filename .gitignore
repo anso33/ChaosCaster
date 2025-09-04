@@ -1,0 +1,7 @@
+.vscode
+lib/vcpkg
+build/
+
+.idea
+cmake-build-debug
+
