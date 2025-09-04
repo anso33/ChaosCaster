@@ -1,0 +1,82 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": {
+      "major": 3,
+      "minor": 19,
+      "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "Dev",
+            "generator": "Ninja",
+            "description": "Dev build",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Dev",
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/lib/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        }, {
+            "name": "Prod",
+            "generator": "Ninja",
+            "description": "Prod build",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Prod",
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/lib/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}"
+            }
+        }
+    ],
+
+    "buildPresets": [
+        {
+            "name": "Dev",
+            "displayName": "Dev",
+            "configurePreset": "Dev"
+        }, {
+            "name": "Prod",
+            "displayName": "Prod",
+            "configurePreset": "Prod"
+        }
+    ],
+
+    "testPresets": [
+        {
+            "name": "Prod",
+            "configurePreset": "Prod",
+            "output": {"outputOnFailure": true},
+            "execution": {"noTestsAction": "error", "stopOnFailure": true}
+        }
+    ],
+
+    "packagePresets": [
+        {
+            "name": "Prod",
+            "configurePreset": "Prod",
+            "generators": [
+                "TGZ"
+            ]
+        }
+    ],
+
+    "workflowPresets": [
+        {
+            "name": "Dev",
+            "steps": [
+                { "type": "configure", "name": "Dev" },
+                { "type": "build", "name": "Dev" }
+            ]
+        },
+        {
+            "name": "Prod",
+            "steps": [
+                { "type": "configure", "name": "Prod" },
+                { "type": "build", "name": "Prod" },
+                { "type": "test", "name": "Prod" },
+                { "type": "package", "name": "Prod" }
+            ]
+        }
+    ]
+}
