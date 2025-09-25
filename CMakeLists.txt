@@ -41,9 +41,9 @@ target_link_libraries(ChaosCaster
   PRIVATE
     # Boost::filesystem
     Boost::boost
-    # avformat
-    # avcodec
-    # avutil
+    avformat
+    avcodec
+    avutil
     # swscale
     # swresample
     spdlog::spdlog

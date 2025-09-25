@@ -1,0 +1,9 @@
+{
+  "input_path": "/home/anso33/work/video/bunny.mp4",
+  "rtmp_infos": [
+    {
+      "name": "one",
+      "rtmp_url": "rtmp://localhost/stream/stream1"
+    }
+  ]
+}

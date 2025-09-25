@@ -1,6 +1,7 @@
 .vscode
 lib/vcpkg
 build/
+video/
 
 .idea
 cmake-build-debug
