@@ -5,6 +5,7 @@
 #include <spdlog/spdlog.h>
 #include "util/config.h"
 #include "broadcast/broadcast.h"
+#include "demux/demux.h"
 
 int main(int argc, char** argv) {
 	avformat_network_init();
@@ -23,6 +24,20 @@ int main(int argc, char** argv) {
   spdlog::info("inputPath" + inputPath);
 
   Broadcast broadcast(inputPath);
+
+
+  Demuxer demuxer;
+  if (!demuxer.DemuxFile(broadcast)) {
+    spdlog::error("[main] fail to demux.");
+    return 1;
+  }
+
+  spdlog::info("[main] number of video packets: {}", broadcast.GetVideoPackets().size());
+  spdlog::info("[main] number of audio packets: {}", broadcast.GetAudioPackets().size());
+
+  const auto &audioPackets = broadcast.GetAudioPackets();
+  const auto &videoPackets = broadcast.GetVideoPackets();
+
 
   return 0;
 }
